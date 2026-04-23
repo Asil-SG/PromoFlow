@@ -1,0 +1,209 @@
+:root {
+  --bg-color: #e0e5ec;
+  --light-shadow: #ffffff;
+  --dark-shadow: #a3b1c6;
+  --primary: #6d5dfc;
+  --text-main: #44475a;
+  --text-muted: #717691;
+  --success: #9be36d;
+  --danger: #ff5555;
+  --radius: 20px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Outfit', 'Inter', sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* Neumorphic Utilities */
+.neu-flat {
+  background: var(--bg-color);
+  box-shadow: 9px 9px 16px var(--dark-shadow), 
+              -9px -9px 16px var(--light-shadow);
+  border-radius: var(--radius);
+}
+
+.neu-inset {
+  background: var(--bg-color);
+  box-shadow: inset 6px 6px 12px var(--dark-shadow), 
+              inset -6px -6px 12px var(--light-shadow);
+  border-radius: var(--radius);
+}
+
+.neu-button {
+  background: var(--bg-color);
+  border: none;
+  cursor: pointer;
+  padding: 12px 24px;
+  border-radius: var(--radius);
+  color: var(--text-main);
+  font-weight: 600;
+  transition: all 0.2s ease;
+  box-shadow: 6px 6px 12px var(--dark-shadow), 
+              -6px -6px 12px var(--light-shadow);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.neu-button:hover {
+  box-shadow: 3px 3px 6px var(--dark-shadow), 
+              -3px -3px 6px var(--light-shadow);
+}
+
+.neu-button:active {
+  box-shadow: inset 4px 4px 8px var(--dark-shadow), 
+              inset -4px -4px 8px var(--light-shadow);
+}
+
+.neu-button.primary {
+  color: var(--primary);
+}
+
+.neu-input {
+  background: var(--bg-color);
+  border: none;
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  box-shadow: inset 4px 4px 8px var(--dark-shadow), 
+              inset -4px -4px 8px var(--light-shadow);
+  outline: none;
+  width: 100%;
+}
+
+/* Layout */
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 40px;
+}
+
+.sidebar {
+  height: calc(100vh - 40px);
+  padding: 30px;
+  position: sticky;
+  top: 20px;
+}
+
+.nav-link {
+  display: block;
+  padding: 15px;
+  margin-bottom: 20px;
+  text-decoration: none;
+  color: var(--text-main);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.nav-link.active {
+  box-shadow: inset 4px 4px 8px var(--dark-shadow), 
+              inset -4px -4px 8px var(--light-shadow);
+  color: var(--primary);
+}
+
+.main-content {
+  padding-bottom: 50px;
+}
+
+/* Typography */
+h1 { font-weight: 800; color: var(--primary); margin-bottom: 30px; }
+h2 { margin-bottom: 20px; font-weight: 700; }
+
+/* Dashboard Cards */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.stat-card {
+  padding: 25px;
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 2.5rem;
+  font-weight: 800;
+  display: block;
+  margin-bottom: 5px;
+}
+
+/* Table styles */
+.data-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 15px;
+}
+
+.data-table tr {
+  margin-bottom: 10px;
+}
+
+.data-table td, .data-table th {
+  padding: 20px;
+  background: var(--bg-color);
+}
+
+.data-table tr td:first-child { border-top-left-radius: 15px; border-bottom-left-radius: 15px; }
+.data-table tr td:last-child { border-top-right-radius: 15px; border-bottom-right-radius: 15px; }
+
+.data-table thead th {
+  background: transparent;
+  text-align: left;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Modal/Queue Panel */
+.queue-panel {
+  padding: 30px;
+  margin-bottom: 30px;
+}
+
+.progress-container {
+  height: 20px;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 10px;
+  background: var(--primary);
+  transition: width 0.5s ease;
+  box-shadow: inset 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.badge.pending { background: #fee2e2; color: #ef4444; }
+.badge.sent { background: #dcfce7; color: #22c55e; }
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade {
+  animation: fadeIn 0.4s ease forwards;
+}
